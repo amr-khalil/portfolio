@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:#0a0a0a;color:#e5e5e5;min-height:100vh}
+
+/* Hero */
+.hero{padding:60px 40px 40px;max-width:900px;margin:0 auto;text-align:center}
+.hero-badge{display:inline-block;padding:6px 16px;border-radius:20px;background:rgba(99,102,241,0.15);color:#818cf8;font-size:11px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-size:32px;font-weight:800;color:#fff;margin-bottom:8px;letter-spacing:-0.5px}
+.hero .subtitle{font-size:15px;color:#a1a1aa;font-weight:400;margin-bottom:6px}
+.hero .stats{font-size:13px;color:#71717a;margin-top:12px}
+.hero .stats span{display:inline-block;margin:0 10px;color:#a1a1aa}
+.hero .stats strong{color:#818cf8}
+
+/* Section */
+.section{max-width:900px;margin:0 auto;padding:0 40px 50px}
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:24px}
+.section-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.section-icon.docs{background:rgba(59,130,246,0.15);color:#60a5fa}
+.section-icon.blog{background:rgba(168,85,247,0.15);color:#c084fc}
+.section-icon.video{background:rgba(239,68,68,0.15);color:#f87171}
+.section-icon.social{background:rgba(34,197,94,0.15);color:#4ade80}
+.section-icon.events{background:rgba(251,191,36,0.15);color:#fbbf24}
+.section-icon.oss{background:rgba(6,182,212,0.15);color:#22d3ee}
+.section-title{font-size:18px;font-weight:700;color:#fff}
+.section-desc{font-size:12px;color:#71717a;margin-left:auto}
+
+/* Cards */
+.card-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.card{background:#141414;border:1px solid #262626;border-radius:12px;padding:20px 24px;transition:border-color 0.2s}
+.card:hover{border-color:#3f3f46}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+.card-label{font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;padding:3px 8px;border-radius:4px;white-space:nowrap}
+.card-label.api{background:rgba(59,130,246,0.15);color:#60a5fa}
+.card-label.tutorial{background:rgba(168,85,247,0.15);color:#c084fc}
+.card-label.video{background:rgba(239,68,68,0.15);color:#f87171}
+.card-label.social{background:rgba(34,197,94,0.15);color:#4ade80}
+.card-label.event{background:rgba(251,191,36,0.15);color:#fbbf24}
+.card-label.repo{background:rgba(6,182,212,0.15);color:#22d3ee}
+.card h3{font-size:14px;font-weight:700;color:#fff;margin-bottom:4px}
+.card p{font-size:12px;color:#a1a1aa;line-height:1.6}
+.card-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.card-links a{font-size:11px;color:#818cf8;text-decoration:none;padding:4px 10px;border-radius:6px;background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);transition:all 0.2s}
+.card-links a:hover{background:rgba(99,102,241,0.2);color:#a5b4fc}
+
+/* Social Grid */
+.social-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:600px){.social-grid{grid-template-columns:repeat(2,1fr)}}
+.social-card{background:#141414;border:1px solid #262626;border-radius:12px;padding:16px;text-align:center;transition:border-color 0.2s}
+.social-card:hover{border-color:#3f3f46}
+.social-card .platform{font-size:11px;color:#71717a;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.social-card .count{font-size:22px;font-weight:800;color:#fff}
+.social-card .label{font-size:10px;color:#a1a1aa;margin-top:2px}
+.social-card a{display:inline-block;margin-top:10px;font-size:10px;color:#818cf8;text-decoration:none;padding:3px 10px;border-radius:5px;background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2)}
+
+/* Divider */
+.divider{max-width:900px;margin:0 auto;padding:0 40px}
+.divider hr{border:none;border-top:1px solid #1f1f1f;margin-bottom:40px}
+
+/* Media Views */
+.views-showcase{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:center}
+@media(max-width:600px){.views-showcase{grid-template-columns:1fr}}
+.views-screenshot{border-radius:16px;overflow:hidden;border:1px solid #262626;background:#141414}
+.views-screenshot img{width:100%;display:block}
+.views-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.views-stat{background:#141414;border:1px solid #262626;border-radius:12px;padding:20px;text-align:center}
+.views-stat .stat-value{font-size:26px;font-weight:800;color:#fff;margin-bottom:4px}
+.views-stat .stat-label{font-size:11px;color:#a1a1aa;text-transform:uppercase;letter-spacing:0.5px}
+.views-stat .stat-detail{font-size:10px;color:#71717a;margin-top:6px}
+.views-stat .stat-highlight{color:#4ade80;font-weight:600}
+
+/* Footer */
+.footer{max-width:900px;margin:0 auto;padding:20px 40px 50px;text-align:center}
+.footer p{font-size:11px;color:#52525b}
+.footer a{color:#818cf8;text-decoration:none}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Developer Relations Portfolio</div>
+  <h1>Amr K. Wisser</h1>
+  <div class="subtitle">Developer Relations Engineer · AI/ML · Full Stack</div>
+  <div class="stats">
+    <span><strong>8+</strong> years engineering</span>
+    <span><strong>180K+</strong> followers</span>
+    <span><strong>15M+</strong> views</span>
+    <span><strong>3</strong> languages</span>
+  </div>
+</div>
+
+<div class="divider"><hr></div>
+
+<!-- 1. API DOCUMENTATION -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon docs">📄</div>
+    <div class="section-title">API Documentation</div>
+    <div class="section-desc">Written & maintained for 3 major German companies</div>
+  </div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <h3>Lexware API Documentation</h3>
+          <p>Developer-facing API docs for Lexware Office — enabling third-party integrations with an invoice management platform serving 400,000+ active users across Germany.</p>
+        </div>
+        <span class="card-label api">API Docs</span>
+      </div>
+      <div class="card-links">
+        <a href="https://developers.lexware.io/docs/#lexware-api-documentation" target="_blank">View Documentation →</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <h3>Deutsche Bahn API Marketplace</h3>
+          <p>API documentation for Germany's national railway, enabling developers to build on DB's mobility platform and infrastructure data across 33,400 km of rail network.</p>
+        </div>
+        <span class="card-label api">API Docs</span>
+      </div>
+      <div class="card-links">
+        <a href="https://developers.deutschebahn.com/db-api-marketplace/apis/start" target="_blank">View Documentation →</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <h3>Schufa Developer Hub</h3>
+          <p>External developer documentation for Schufa's credit scoring API — serving data on 68 million individuals and 6 million companies, handling 3,000+ requests/second.</p>
+        </div>
+        <span class="card-label api">API Docs</span>
+      </div>
+      <div class="card-links">
+        <a href="https://developer.hubsandbox.schufa.de" target="_blank">View Documentation →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"><hr></div>
+
+<!-- 2. BLOG & TUTORIALS -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon blog">✍️</div>
+    <div class="section-title">Blog Posts & Tutorials</div>
+    <div class="section-desc">Technical writing with code walkthroughs</div>
+  </div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <h3>How I Built a Multivendor Prompts Marketplace with Claude Code in One Day</h3>
+          <p>End-to-end technical tutorial covering architecture, full-stack implementation, and deployment of an AI-powered marketplace — from zero to production in a single day.</p>
+        </div>
+        <span class="card-label tutorial">Tutorial</span>
+      </div>
+      <div class="card-links">
+        <a href="https://medium.com/@amr_khalil/how-i-built-a-multivendor-prompts-marketplace-with-claude-code-in-one-day-94ca57ec8034" target="_blank">Read on Medium →</a>
+        <a href="https://github.com/amr-khalil/promptsouq" target="_blank">Source Code on GitHub →</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <h3>Real-Time Face Recognition System</h3>
+          <p>Step-by-step tutorial building a real-time face recognition pipeline — covering computer vision fundamentals, model integration, and live demo with video walkthrough.</p>
+        </div>
+        <span class="card-label tutorial">Tutorial + Video</span>
+      </div>
+      <div class="card-links">
+        <a href="https://github.com/amr-khalil/Face-Rcognition-System" target="_blank">GitHub Repository →</a>
+        <a href="https://www.linkedin.com/feed/update/urn:li:activity:6873757055769985024/" target="_blank">Watch Video Demo →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"><hr></div>
+
+<!-- 3. VIDEO CONTENT -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon video">🎬</div>
+    <div class="section-title">Video Content</div>
+    <div class="section-desc">Educational videos for developers & broader audiences</div>
+  </div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <h3>FLUX Image Generation — Explained</h3>
+          <p>Educational video breaking down Black Forest Labs' FLUX generative AI models, diffusion pipelines, and use cases — created for both technical and non-technical audiences.</p>
+        </div>
+        <span class="card-label video">Video</span>
+      </div>
+      <div class="card-links">
+        <a href="https://www.tiktok.com/@amr.elshemaly/video/7617481774653803809" target="_blank">Watch on TikTok →</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <h3>Face Recognition System — Live Demo</h3>
+          <p>Video walkthrough demonstrating the real-time face recognition pipeline, explaining the code, architecture decisions, and practical applications.</p>
+        </div>
+        <span class="card-label video">Video Demo</span>
+      </div>
+      <div class="card-links">
+        <a href="https://www.linkedin.com/feed/update/urn:li:activity:6873757055769985024/" target="_blank">Watch on LinkedIn →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"><hr></div>
+
+<!-- 4. EVENTS -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon events">🎤</div>
+    <div class="section-title">Conferences & Hackathons</div>
+    <div class="section-desc">Speaking, organizing, community building</div>
+  </div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <h3>AI Hackathon — Haufe Lexware</h3>
+          <p>Organized and led an AI hackathon at Haufe Lexware, bringing together developers to build AI-powered integrations with Lexware products and APIs.</p>
+        </div>
+        <span class="card-label event">Hackathon</span>
+      </div>
+      <div class="card-links">
+        <a href="https://www.linkedin.com/feed/update/urn:li:activity:7336018091090337792/" target="_blank">View on LinkedIn →</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <h3>Big Data & AI World Frankfurt — BARC</h3>
+          <p>Presented on behalf of Deutsche Bahn at Germany's leading data and AI conference, covering AI solutions and data engineering for developer and enterprise audiences.</p>
+        </div>
+        <span class="card-label event">Conference Talk</span>
+      </div>
+      <div class="card-links">
+        <a href="https://www.linkedin.com/posts/amrk_bigdata-ai-barc-activity-7199415879619534848-Q-3B" target="_blank">View on LinkedIn →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"><hr></div>
+
+<!-- 5. OPEN SOURCE -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon oss">💻</div>
+    <div class="section-title">Open-Source Projects</div>
+    <div class="section-desc">Demos & tools on GitHub</div>
+  </div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <h3>PromptSouq — AI Prompts Marketplace</h3>
+          <p>Full-stack multivendor marketplace for AI prompts — built with modern web technologies. Companion project to the Medium tutorial, demonstrating end-to-end app architecture.</p>
+        </div>
+        <span class="card-label repo">Open Source</span>
+      </div>
+      <div class="card-links">
+        <a href="https://github.com/amr-khalil/promptsouq" target="_blank">View on GitHub →</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <h3>Face Recognition System</h3>
+          <p>Real-time face recognition pipeline with tutorial documentation and video walkthrough — designed as an educational resource for developers learning computer vision.</p>
+        </div>
+        <span class="card-label repo">Open Source</span>
+      </div>
+      <div class="card-links">
+        <a href="https://github.com/amr-khalil/Face-Rcognition-System" target="_blank">View on GitHub →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"><hr></div>
+
+<!-- 6. MEDIA VIEWS -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon social">📊</div>
+    <div class="section-title">Media Views & Reach</div>
+    <div class="section-desc">Instagram analytics · Last 60 days</div>
+  </div>
+  <div class="views-showcase">
+    <div class="views-screenshot">
+      <img src="media/views.png" alt="Instagram Views Analytics — 15.7M views in 60 days">
+    </div>
+    <div class="views-stats">
+      <div class="views-stat">
+        <div class="stat-value">15.7M</div>
+        <div class="stat-label">Total Views</div>
+        <div class="stat-detail">In just 60 days</div>
+      </div>
+      <div class="views-stat">
+        <div class="stat-value">7.9M</div>
+        <div class="stat-label">Accounts Reached</div>
+        <div class="stat-detail"><span class="stat-highlight">+327,445%</span> growth</div>
+      </div>
+      <div class="views-stat">
+        <div class="stat-value">98.7%</div>
+        <div class="stat-label">Non-Followers</div>
+        <div class="stat-detail">Organic discovery</div>
+      </div>
+      <div class="views-stat">
+        <div class="stat-value">100%</div>
+        <div class="stat-label">From Reels</div>
+        <div class="stat-detail">Video-first strategy</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"><hr></div>
+
+<!-- 7. SOCIAL MEDIA -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon social">📱</div>
+    <div class="section-title">Social Media & Digital Footprint</div>
+    <div class="section-desc">180K+ followers · 15M+ views · 100% organic</div>
+  </div>
+  <div class="social-grid">
+    <div class="social-card">
+      <div class="platform">Facebook</div>
+      <div class="count">123K</div>
+      <div class="label">followers</div>
+      <a href="https://www.facebook.com/amr.elshemaly" target="_blank">Visit →</a>
+    </div>
+    <div class="social-card">
+      <div class="platform">Instagram</div>
+      <div class="count">44K</div>
+      <div class="label">followers</div>
+      <a href="https://www.instagram.com/amr.elshemaly/" target="_blank">Visit →</a>
+    </div>
+    <div class="social-card">
+      <div class="platform">YouTube</div>
+      <div class="count">7K</div>
+      <div class="label">subscribers</div>
+      <a href="https://www.youtube.com/@amr.elshemaly" target="_blank">Visit →</a>
+    </div>
+    <div class="social-card">
+      <div class="platform">TikTok</div>
+      <div class="count">6.6K</div>
+      <div class="label">followers</div>
+      <a href="https://www.tiktok.com/@amr.elshemaly" target="_blank">Visit →</a>
+    </div>
+  </div>
+  <div style="margin-top:16px;padding:16px 20px;background:#141414;border:1px solid #262626;border-radius:12px">
+    <p style="font-size:12px;color:#a1a1aa;line-height:1.6;margin:0">Built entire audience organically in under one month with zero paid advertising. Content spans AI explainers, developer education, generative AI tutorials, and technology content for both technical and non-technical audiences. Includes a dedicated FLUX model explainer reaching broad audiences on TikTok.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p style="margin-bottom:6px">
+    <a href="mailto:amr.khalil@outlook.de">amr.khalil@outlook.de</a> · +49 173-3666656 · Freiburg, Germany
+  </p>
+  <p>
+    <a href="https://linkedin.com/in/amrk">LinkedIn</a> ·
+    <a href="https://github.com/amr-khalil">GitHub</a> ·
+    <a href="https://medium.com/@amr_khalil">Medium</a>
+  </p>
+</div>
+
+</body>
+</html>
